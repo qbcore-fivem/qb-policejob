@@ -268,7 +268,7 @@ QBCore.Functions.CreateUseableItem('moneybag', function(source, item)
     local Player = exports['qb-core']:GetPlayer(src)
     if not Player then return end
     if not Player.GetItemByName('moneybag') or not item.info or item.info == '' then return end
-    if not Player.PlayerData.job.type == 'leo' then return end
+    if Player.PlayerData.job.type == 'leo' then return end
     if not exports['qb-inventory']:RemoveItem(src, 'moneybag', 1, item.slot, 'qb-policejob:moneybag') then return end
     Player.AddMoney('cash', tonumber(item.info.cash), 'qb-policejob:moneybag')
 end)
