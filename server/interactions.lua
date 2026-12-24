@@ -181,9 +181,9 @@ RegisterNetEvent('police:server:SeizeDriverLicense', function(playerId)
     local SearchedPlayer = exports['qb-core']:GetPlayer(playerId)
     if not exports['qb-core']:GetPlayer(src) or not SearchedPlayer then return end
 
-    local driverLicense = SearchedPlayer.PlayerData.metadata['licences']['driver']
-    if driverLicense then
-        local licenses = { ['driver'] = false, ['business'] = SearchedPlayer.PlayerData.metadata['licences']['business'] }
+    local licenses = SearchedPlayer.PlayerData.metadata['licences']
+    if licenses['driver'] then
+        licenses['driver'] = false
         SearchedPlayer.Functions.SetMetaData('licences', licenses)
         TriggerClientEvent('QBCore:Notify', SearchedPlayer.PlayerData.source, Lang:t('info.driving_license_confiscated'))
     else
