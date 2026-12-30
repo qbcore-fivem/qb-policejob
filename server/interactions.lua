@@ -120,7 +120,9 @@ RegisterNetEvent('police:server:BillPlayer', function(playerId, price)
     local OtherPlayer = exports['qb-core']:GetPlayer(playerId)
     if not Player or not OtherPlayer or Player.PlayerData.job.type ~= 'leo' then return end
 
-    OtherPlayer.Functions.RemoveMoney('bank', price, 'paid-bills')
+    price = tonumber(price)
+    if not price or price ~= price or price <= 0 then return TriggerClientEvent('QBCore:Notify', src, Lang:t('error.amount_higher'), 'error') end
+    if not OtherPlayer.Functions.RemoveMoney('bank', price, 'paid-bills') then return end
     exports['qb-banking']:AddMoney('police', price, 'Fine paid')
     TriggerClientEvent('QBCore:Notify', OtherPlayer.PlayerData.source, Lang:t('info.fine_received', { fine = price }))
 end)
