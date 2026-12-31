@@ -138,6 +138,9 @@ QBCore.Commands.Add('unjail', Lang:t('commands.unjail_player'), { { name = 'id',
     local Player = exports['qb-core']:GetPlayer(src)
     if Player.PlayerData.job.type == 'leo' and Player.PlayerData.job.onduty then
         local targetId = tonumber(args[1])
+        local Target = targetId and exports['qb-core']:GetPlayer(targetId)
+        if not Target then return TriggerClientEvent('QBCore:Notify', src, Lang:t('error.not_online'), 'error') end
+        Target.SetMetaData('injail', 0)
         TriggerClientEvent('prison:client:UnjailPerson', targetId)
     else
         TriggerClientEvent('QBCore:Notify', src, Lang:t('error.on_duty_police_only'), 'error')
